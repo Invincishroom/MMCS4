@@ -1,0 +1,35 @@
+Round 1.seed: MMCS3_85908249@!
+
+ Round 1: seed: MMCS3_17757186@!
+ Round 2: seed: MMCS3_21909327@!
+ Round 3: seed: MMCS3_29538775@!
+ Round 4: seed: MMCS3_53717701@!
+ Round 5: seed: MMCS3_75569921@!
+ Round 6: seed: MMCS3_69817915@!
+ Round 7: seed: MMCS3_98048441@!
+ Round 8: seed: MMCS3_69349877@!
+ Round 9: seed: MMCS3_10110847@!
+ Round 10: seed: MMCS3_47838938@!
+ Round 11: seed: MMCS3_78247250@!
+ Round 12: seed: MMCS3_38385610@!
+ Round 13: seed: MMCS3_94967414@!
+ Round 14: seed: MMCS3_55369577@!
+ Round 15: seed: MMCS3_54520010@!
+ Round 16: seed: MMCS3_75254522@!
+ Round 17: seed: MMCS3_77023101@!
+ Round 18: seed: MMCS3_55005694@!
+ Round 19: seed: MMCS3_14475632@!
+ Round 20: seed: MMCS3_56261041@!
+ Round 21: seed: MMCS3_93958336@!
+ Round 21: seed: MMCS3_68430335@!
+ Round 22: seed: MMCS3_99908178@!
+ Round 23: seed: MMCS3_28211259@!
+ Round 24: seed: MMCS3_55639823@!
+ Round 25: seed: MMCS3_68766904@!
+ Round 26: seed: MMCS3_75653695@!
+ Round 27: seed: MMCS3_98953817@!
+ Round 28: seed: MMCS3_28734903@!
+ Round 29: seed: MMCS3_43745580@!
+ Round 30: seed: MMCS3_37743682@!
+ Round 31: seed: MMCS3_60260001@!
+ Round 32: seed: MMCS3_53739585@!
