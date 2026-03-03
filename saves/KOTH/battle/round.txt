@@ -1,0 +1,37 @@
+Lotiso - Orlango City@Orlango City
+Orange - Orlango City@Orlango City
+Berido - Orlango City@Orlango City
+Holaco - Orlango City@Orlango City
+
+Tibbar - Marchares@Marchares
+RabbitHole - Marchares@Marchares
+Yayotsuki - Marchares@Marchares
+RabbitWatcher - Marchares@Marchares
+
+DamagePotion_1@Utility+!
+
+DamagePotion_2@Utility+!
+
+Painter_1@Utility+!
+
+Painter_2@Utility+!
+
+Flag_1@Flags
+
+Flag_2@Flags
+
+Flag_3@Flags
+
+Flag_4@Flags
+
+Flag_5@Flags
+
+Flag_6@Flags
+
+Flag_7@Flags
+
+Flag_8@Flags
+
+Flag_9@Flags
+
+seed: KOTH_657280@!

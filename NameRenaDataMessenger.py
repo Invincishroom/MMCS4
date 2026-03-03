@@ -10,11 +10,11 @@ from NameRenaBattleGenerator import NameRenaBattleGenerator
 import time
 DEBUG = False
 class NameRenaDataMessenger:
-    def __init__(self, driver, gameName, InFileName="round.txt", OutFileName="result.xlsx"):
+    def __init__(self, driver, gameName, InFileName="round.txt", OutFileName="result.xlsx", seed_prefix="MMCS4", seed_range=1e9, seed_generation="Random"):
         self.Reader = NameRenaDataProcessor(gameName, OutFileName)
         self.OutFileName = self.Reader.filename
         self.gameName = gameName
-        self.BattleGenerator = NameRenaBattleGenerator(gameName, InFileName)
+        self.BattleGenerator = NameRenaBattleGenerator(gameName, InFileName, seed_prefix=seed_prefix, seed_range=seed_range, seed_generation=seed_generation)
         self.InFileName = self.BattleGenerator.filename
         self.flag_existingFile = False
         self.driver = driver
@@ -69,13 +69,25 @@ class NameRenaDataMessenger:
         content= self.BattleGenerator.generate_battle(dict_names=data, lst_params=lst_params)
         self.textarea = self.driver.find_element(By.TAG_NAME, "textarea")
         self.goBtn = self.driver.find_element(By.CLASS_NAME, "goBtn")
+        if self.textarea is None or self.textarea.is_displayed() == False:
+            while True:
+                try:
+                    self.refreshBtn = self.driver.find_element(By.ID, "refreshBtn")
+                    self.refreshBtn.click()
+                    self.textarea = self.driver.find_element(By.TAG_NAME, "textarea")
+                    self.goBtn = self.driver.find_element(By.CLASS_NAME, "goBtn")
+                    if self.textarea.is_displayed():
+                        break
+                except Exception as e:
+                    print("Waiting for textarea and go button to appear...")
+                    time.sleep(0.5)
         self.textarea.clear()
         self.textarea.send_keys(content)
         print(f"Data sent from {self.InFileName}")
         self.goBtn.click()
         time.sleep(1)
         self.fastBtn = None
-        self.driver.maximize_window()
+        #self.driver.maximize_window()
         while self.fastBtn is None:
             try:
                 self.fastBtn = self.driver.find_element(By.ID, "fastBtn")

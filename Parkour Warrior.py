@@ -119,7 +119,7 @@ class ParkourWarrior:
                 print(f"Stage {self.currentStage} starting with {len(lst_players_in_stage)} players.")
                 names_df = self.generate_names(lst_players_in_stage)
                 self.dataMessenger.send_data(names_df, lst_params=[str(self.round), str(self.currentStage)])
-                battle_results = self.dataMessenger.read_result(lst_params=[str(self.round), str(self.currentStage)])
+                _ , battle_results = self.dataMessenger.read_result(lst_params=[str(self.round), str(self.currentStage)])
                 
                 self.currentStage += 1
             self.round += 1
@@ -243,7 +243,19 @@ class Player:
         self.roundscore = 0
         self.currentStage = 1
         self.currentLevel = 1
-
+    def increment_level(self):
+        if self.currentLevel < GameConfig.STAGE_LEVELS.value:
+            self.currentLevel += 1
+        else:
+            self.currentLevel = 1
+            self.currentStage += 1
+    def update_progress(self):
+        lst_passed_stages = []
+        while self.progress >= GameConfig.STAGE_LENGTH.value:
+            lst_passed_stages.append([self.currentStage, self.currentLevel, self.progress, self.name, self.team])
+            self.progress -= GameConfig.STAGE_LENGTH.value
+            self.increment_level()
+        return lst_passed_stages
 if __name__ == "__main__":
     game = ParkourWarrior()
     game.Game()

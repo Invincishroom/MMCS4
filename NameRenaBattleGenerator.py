@@ -8,12 +8,15 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 import time
 class NameRenaBattleGenerator:
-    def __init__(self, gameName, filename, seed_prefix="MMCS4", seed_range=1e9):
+    def __init__(self, gameName, filename, seed_prefix="MMCS4", seed_range=1e9, seed_generation="Random"):
         self.gameName = gameName
         self.filename = os.path.join(sys.path[0], "saves", gameName, "battle", filename)
         self.seedlogfileName = os.path.join(sys.path[0], "saves", gameName, "battle", "seedlog.xlsx")
         self.seed_prefix = seed_prefix
         self.seed_range = seed_range
+        self.seed_generation = seed_generation
+        if self.seed_generation == "Sequential":
+            self.sequential_counter = 0
         #df_names format:
         #columns = PlayerName, MiddleName, TeamName, Suffix, NRTeamNumber
         #NRTeamNumber is a 4-character string. [0:2] is "PL" or "NP" (Player or Non-Player), [2:4] is the team number.
@@ -46,7 +49,14 @@ class NameRenaBattleGenerator:
                 else:
                     f.write("\n")
                     f.write("\n")
-            timestamp, random_seed=self.generate_random_seed()
+            if self.seed_generation == "Random":
+                timestamp, random_seed=self.generate_random_seed()
+            elif self.seed_generation == "Sequential":
+                timestamp, random_seed = self.generate_sequential_seed()
+            elif self.seed_generation == "Manual":
+                print("Enter a custom seed: (starting and trailing spaces will be stripped)")
+                random_seed = input().strip()
+                timestamp = datetime.now().strftime("%Y-%m-%d %H-%M-%S")
             f.write(f"{random_seed}\n")
             print(f"Battle data written to {self.filename}")
             f.close()
@@ -69,11 +79,16 @@ class NameRenaBattleGenerator:
                 f.write(content)
 
     def generate_random_seed(self):
-        seed = f"seed: {self.seed_prefix}_{randint(0, int(self.seed_range))}@!"
+        seed = f"seed: {self.seed_prefix}_{randint(0, int(self.seed_range))}@!" 
         timestamp = datetime.now().strftime("%Y-%m-%d %H-%M-%S")
         self.copyfilename= os.path.join(sys.path[0], "saves", self.gameName, "battle", f"{timestamp}.txt")
         return timestamp, seed
-    
+    def generate_sequential_seed(self):
+        seed = f"seed: {self.seed_prefix}_{str(self.sequential_counter)}@!"
+        timestamp = datetime.now().strftime("%Y-%m-%d %H-%M-%S")
+        self.sequential_counter += 1
+        self.copyfilename= os.path.join(sys.path[0], "saves", self.gameName, "battle", f"{timestamp}.txt")
+        return timestamp, seed
     def save_seed_log(self):
         if not os.path.exists(self.seedlogfileName):
             df = pd.DataFrame(columns=["Timestamp", "Seed"])
