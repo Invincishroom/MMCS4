@@ -1,6 +1,6 @@
 Alice - A.@Red+Jr.
-Bob - B.@Blue+Sr.
+Bob - B.@Blue
 
 Charlie - C.@Green+III
 
-seed: MMCS4_392059569@!
+seed: MMCS4_546133839@!

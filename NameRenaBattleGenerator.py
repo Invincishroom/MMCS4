@@ -32,13 +32,13 @@ class NameRenaBattleGenerator:
         with open(self.filename, "w", encoding="utf-8") as f:
             for index, row in self.df_names.iterrows():
                 f.write(f"{row['PlayerName']}")
-                if row["MiddleName"] is not None:
+                if pd.notna(row["MiddleName"]) and str(row["MiddleName"]).strip() != "":
                     f.write(" - ")
                     f.write(f"{row['MiddleName']}")
-                if row["TeamName"] is not None:
+                if pd.notna(row["TeamName"]) and str(row["TeamName"]).strip() != "":
                     f.write("@")
                     f.write(f"{row['TeamName']}")
-                if row["Suffix"] is not None:
+                if pd.notna(row["Suffix"]) and str(row["Suffix"]).strip() != "":
                     f.write("+")
                     f.write(f"{row['Suffix']}")
                 if index < len(self.df_names) - 1:
@@ -110,7 +110,7 @@ if __name__ == "__main__":
         "PlayerName": ["Alice", "Bob", "Charlie"],
         "MiddleName": ["A.", "B.", "C."],
         "TeamName": ["Red", "Blue", "Green"],
-        "Suffix": ["Jr.", "Sr.", "III"],
+        "Suffix": ["Jr.", None, "III"],
         "NRTeamNumber": ["PL01", "PL01", "NP01"]
     }
     generator = NameRenaBattleGenerator("HITW","round.txt")
